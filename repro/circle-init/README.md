@@ -12,14 +12,13 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm test
 ```
 
-也可以从这个目录用 `node circle.cjs /path/to/circle/index.tsx` 测另一个版本。脚本会执行指定组件的源码，请只用自己核对过的文件。在这里运行以下命令可比较上游基线。最后一条命令预期失败，复现旧行为。
+对比上游基线时，用包含历史的 Git 工作区执行下面这条命令。脚本通过 Git 直接读取 `a5818d3` 的 Circle 源码，无需切换分支或生成临时文件。此命令预期返回非零状态，具体失败数见下面的结果。浅克隆或下载的 ZIP 可能没有该提交。
 
 ```sh
-git show a5818d35bdf6a0fcd8139c1bfe1c19b54029c267:packages/vantui/src/circle/index.tsx > before.tsx
-node circle.cjs before.tsx
+node circle.cjs --baseline
 ```
 
-Windows PowerShell 5.1 的 `>` 默认使用 UTF-16。该环境下请改用 `git show --output=before.tsx a5818d35bdf6a0fcd8139c1bfe1c19b54029c267:packages/vantui/src/circle/index.tsx`。
+也可以用 `node circle.cjs /path/to/circle/index.tsx` 测另一个版本。脚本会执行指定组件的源码，请只用自己核对过的文件。
 
 ## 结果和边界
 

@@ -7,11 +7,21 @@ const ts = require('typescript')
 const React = require('react')
 const { create, act } = require('react-test-renderer')
 
-const src = path.resolve(
-  process.argv[2] ||
-    path.join(__dirname, '../../packages/vantui/src/circle/index.tsx'),
-)
-const { outputText } = ts.transpileModule(fs.readFileSync(src, 'utf8'), {
+const component = 'packages/vantui/src/circle/index.tsx'
+const base = 'a5818d35bdf6a0fcd8139c1bfe1c19b54029c267'
+const source =
+  process.argv[2] === '--baseline'
+    ? require('node:child_process').execFileSync(
+        'git',
+        ['show', base + ':' + component],
+        { cwd: __dirname, encoding: 'utf8' },
+      )
+    : fs.readFileSync(
+        process.argv[2] || path.join(__dirname, '../..', component),
+        'utf8',
+      )
+assert.ok(source.trim(), 'Circle source is empty')
+const { outputText } = ts.transpileModule(source, {
   compilerOptions: {
     target: ts.ScriptTarget.ES2020,
     module: ts.ModuleKind.CommonJS,
