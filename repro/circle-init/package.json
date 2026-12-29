@@ -1,0 +1,14 @@
+{
+  "name": "circle-init-check",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node circle.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "react": "18.2.0",
+    "react-test-renderer": "18.2.0",
+    "typescript": "4.9.5"
+  }
+}
